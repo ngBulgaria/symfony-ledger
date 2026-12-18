@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    symfony:
+        # Lets PHPStan know the services in Symfony's container. Created by cache:clear in the dev environment.
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml

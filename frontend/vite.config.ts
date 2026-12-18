@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,5 +12,10 @@ export default defineConfig({
       // "php" is the Compose service name.
       '/api': { target: 'http://php:8080' },
     },
+  },
+  test: {
+    // Simulates a browser DOM in Node.
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
   },
 })
