@@ -1,0 +1,36 @@
+doctrine:
+    dbal:
+        # The server version is part of DATABASE_URL (see .env).
+        url: '%env(resolve:DATABASE_URL)%'
+        profiling_collect_backtrace: '%kernel.debug%'
+    orm:
+        validate_xml_mapping: true
+        # createdAt becomes created_at.
+        naming_strategy: doctrine.orm.naming_strategy.underscore
+        # One mapping per module (Payments, Ledger, ...), added together with the module's first entity.
+        mappings: {}
+
+when@test:
+    doctrine:
+        dbal:
+            # Tests use "ledger_test", never the development database.
+            # "TEST_TOKEN" is typically set by ParaTest
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                type: pool
+                pool: doctrine.result_cache_pool
+
+    framework:
+        cache:
+            pools:
+                doctrine.result_cache_pool:
+                    adapter: cache.app
+                doctrine.system_cache_pool:
+                    adapter: cache.system

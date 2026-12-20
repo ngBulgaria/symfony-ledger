@@ -15,6 +15,25 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    services:
+      # Same version as compose.yaml.
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: ledger_test
+          MYSQL_USER: ledger
+          MYSQL_PASSWORD: ledger
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      # Overrides backend/.env. In the test environment, Doctrine adds "_test" to the database name.
+      DATABASE_URL: "mysql://ledger:ledger@127.0.0.1:3306/ledger?serverVersion=8.4.0&charset=utf8mb4"
     steps:
       - uses: actions/checkout@v7
 
@@ -27,7 +46,7 @@ jobs:
 
       - run: composer install --no-interaction --no-progress
 
-      # Code style, PHPStan and PHPUnit.
+      # Code style, PHPStan, test database migrations and PHPUnit.
       - run: composer check
 
   frontend:
