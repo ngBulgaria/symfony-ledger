@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Payments\Entities;
+namespace App\Identity\Entities;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
