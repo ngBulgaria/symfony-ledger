@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Payments\Entities;
 
-use App\Payments\Entities\Merchant;
+use App\Identity\Entities\Merchant;
 use App\Payments\Entities\Transaction;
 use App\Payments\Enums\TransactionStatus;
 use App\Shared\Enums\Currency;
