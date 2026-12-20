@@ -26,6 +26,8 @@ services:
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - mysql_data:/var/lib/mysql
+      # Creates the test database on first start.
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       # 127.0.0.1 forces TCP: the temporary server used during first-time setup only listens on a socket.
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
