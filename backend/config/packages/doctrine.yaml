@@ -7,8 +7,13 @@ doctrine:
         validate_xml_mapping: true
         # createdAt becomes created_at.
         naming_strategy: doctrine.orm.naming_strategy.underscore
-        # One mapping per module (Payments, Ledger, ...), added together with the module's first entity.
-        mappings: {}
+        # One mapping per module, added together with the module's first entity.
+        mappings:
+            Payments:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Payments/Entities'
+                prefix: 'App\Payments\Entities'
 
 when@test:
     doctrine:
